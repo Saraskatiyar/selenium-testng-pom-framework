@@ -8,7 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
-public class screenshotUtil {
+public class ScreenshotUtil {
 
     public static String takeScreenshot(WebDriver driver, String testName) {
         File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);

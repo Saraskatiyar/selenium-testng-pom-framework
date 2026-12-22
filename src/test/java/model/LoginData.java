@@ -1,6 +1,6 @@
 package model;
 
-public class loginData {
+public class LoginData {
 
 	private String username;
 	private String password;

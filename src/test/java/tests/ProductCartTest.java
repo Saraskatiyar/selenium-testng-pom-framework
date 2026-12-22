@@ -4,16 +4,16 @@ import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import dataproviders.jsonDataProvider;
+import dataproviders.JsonDataProvider;
 import listeners.RetryAnalyzer;
 import pages.ProductCartPage;
 import pages.ProductDetailsPage;
 
 @Listeners(listeners.TestListener.class)
-public class VerifyCartTest extends BaseTest {
+public class ProductCartTest extends BaseTest {
 
-    @Test(dataProvider = "loginData", dataProviderClass = jsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
-    public void testVerifyCart(String username, String password) {
+    @Test(dataProvider = "loginData", dataProviderClass = JsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
+    public void testAddProductToCart(String username, String password) {
 
         doLogin(username, password);
         clearCart();

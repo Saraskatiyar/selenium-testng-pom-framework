@@ -1,8 +1,8 @@
-# MakeMyTrip E-Commerce Automation Framework (Course Project)
+# Selenium TestNG POM Framework (Automation Exercise Course Project)
 
 A Selenium + Java + TestNG automation framework built with the Page Object Model (POM), Maven, JSON/Excel data providers, and Extent Reports. It was originally created as a course/practice project.
 
-> **Note:** The tests in this repository run against [automationexercise.com](https://automationexercise.com/), the public e-commerce practice site used by the course. They do not run against the real makemytrip.com website.
+> **Note:** The tests in this repository run against [automationexercise.com](https://automationexercise.com/), the public e-commerce practice site used by the course. This project is not connected to MakeMyTrip or any live travel site.
 
 ## Tech Stack
 
@@ -19,14 +19,17 @@ A Selenium + Java + TestNG automation framework built with the Page Object Model
 ```
 src/main/java
 ├── pages/          Page objects (Login, Product Details, Cart, Contact Us, Invoice)
-└── utils/          DriverFactory, ElementUtils, ConfigReader, ExtentManager, ExcelUtil, JsonUtil
+└── utils/          DriverFactory, ElementUtils, ConfigReader, ExtentManager,
+                    ExcelUtil, JsonUtil, ScreenshotUtil
 
 src/main/resources
 └── config.properties   browser, baseUrl, headless settings
 
 src/test/java
-├── tests/              Test classes and BaseTest
-├── dataproviders/      JSON and Excel TestNG data providers
+├── tests/              Test classes and BaseTest (LoginTest, ProductDetailsTest,
+│                       ProductCartTest, ContactUsTest, DownloadInvoiceTest)
+├── dataproviders/      JsonDataProvider and ExcelDataProvider
+├── model/              LoginData model
 └── listeners/          TestListener (Extent Reports + failure screenshots), RetryAnalyzer
 
 src/test/resources
@@ -92,9 +95,9 @@ Open the repository root as a Maven project, then run `src/test/resources/testng
 The default suite (`src/test/resources/testng.xml`) runs:
 
 - `tests.LoginTest` — login with valid credentials
-- `tests.ProductDetailTest` — product details on the Blue Top product page
-- `tests.VerifyCartTest` — add product to cart and verify quantity/checkout button
-- `tests.ContactUsPageTest` — submit the contact form with a file upload
+- `tests.ProductDetailsTest` — product details on the Blue Top product page
+- `tests.ProductCartTest` — add product to cart and verify quantity/checkout button
+- `tests.ContactUsTest` — submit the contact form with a file upload
 - `tests.DownloadInvoiceTest` — place an order and download the invoice
 
 The framework retries failed tests a small number of times to absorb transient issues on the public demo site (heavy-load pages, ads, etc.).

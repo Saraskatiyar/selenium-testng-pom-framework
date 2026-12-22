@@ -6,15 +6,15 @@ import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import dataproviders.jsonDataProvider;
+import dataproviders.JsonDataProvider;
 import listeners.RetryAnalyzer;
 import listeners.TestListener;
 import pages.ProductDetailsPage;
 
 @Listeners(TestListener.class)
-public class ProductDetailTest extends BaseTest {
+public class ProductDetailsTest extends BaseTest {
 
-	@Test(dataProvider = "loginData", dataProviderClass = jsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
+	@Test(dataProvider = "loginData", dataProviderClass = JsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
 	public void testProductDetails(String email, String pwd) {
 
 		doLogin(email, pwd);

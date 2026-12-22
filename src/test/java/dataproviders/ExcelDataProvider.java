@@ -6,7 +6,7 @@ import utils.ExcelUtil;
 
 import java.io.File;
 
-public class ExcelDataProviders {
+public class ExcelDataProvider {
 
 	@DataProvider(name = "loginData")
 	public Object[][] getLoginData() {

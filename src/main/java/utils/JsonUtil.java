@@ -5,10 +5,10 @@ import java.net.URL;
 
 public class JsonUtil {
 
-    public static File readLoinDataFromJson() {
+    public static File readLoginDataFromJson() {
         URL resource = JsonUtil.class.getClassLoader().getResource("loginData.json");
         if (resource == null) {
-            throw new RuntimeException("❌ loginData.json not found in src/test/resources folder!");
+            throw new RuntimeException("loginData.json not found in src/test/resources folder!");
         }
         return new File(resource.getFile());
     }

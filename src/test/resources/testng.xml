@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name="AutomationSuite" verbose="2">
+<suite name="AutomationExerciseSuite" verbose="2">
 
 	<listeners>
 		<listener class-name="listeners.TestListener" />
@@ -8,9 +8,9 @@
 	<test name="Automation Exercise Tests">
 		<classes>
 			<class name="tests.LoginTest" />
-			<class name="tests.ProductDetailTest" />
-			<class name="tests.VerifyCartTest" />
-			<class name="tests.ContactUsPageTest" />
+			<class name="tests.ProductDetailsTest" />
+			<class name="tests.ProductCartTest" />
+			<class name="tests.ContactUsTest" />
 			<class name="tests.DownloadInvoiceTest" />
 		</classes>
 	</test>

@@ -4,19 +4,17 @@ import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import dataproviders.jsonDataProvider;
+import dataproviders.JsonDataProvider;
 import listeners.RetryAnalyzer;
 import pages.DownloadInvoicePage;
 import pages.ProductCartPage;
 import pages.ProductDetailsPage;
 
 @Listeners(listeners.TestListener.class)
-
 public class DownloadInvoiceTest extends BaseTest {
 
-	@Test(dataProvider = "loginData", dataProviderClass = jsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
-
-	public void verifyDownloadReceipt(String username, String password) throws InterruptedException {
+	@Test(dataProvider = "loginData", dataProviderClass = JsonDataProvider.class, retryAnalyzer = RetryAnalyzer.class)
+	public void testDownloadInvoice(String username, String password) throws InterruptedException {
 
 		doLogin(username, password);
 		clearCart();
@@ -30,9 +28,6 @@ public class DownloadInvoiceTest extends BaseTest {
 		productCart.enterQuantity("2");
 		productCart.clickAddToCart();
 		productCart.viewCart();
-
-		// String actualQty = productCart.verifyQuantity();
-		// Assert.assertEquals(actualQty, "4", "Quantity mismatch");
 
 		String proceedBtn = "Proceed To Checkout";
 		Assert.assertEquals(productCart.verifyProceedButton().trim(), proceedBtn);

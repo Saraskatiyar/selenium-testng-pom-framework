@@ -15,7 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import utils.JsonUtil;
 
-public class jsonDataProvider {
+public class JsonDataProvider {
 
     @DataProvider(name = "loginData")
     public Object[][] getLoginDataFromJson() {
